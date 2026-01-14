@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakso Legenda Manggarai - Rasa yang Melegenda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #A0522D;
+            --light-color: #F5DEB3;
+            --dark-color: #5D2906;
+            --text-color: #333;
+            --white: #fff;
+        }
+        
+        body {
+            background-color: #f9f5f0;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 1.5rem 0;
+            text-align: center;
+            position: relative;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .logo-text h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding: 0 1rem;
+        }
+        
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--dark-color);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-color);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--secondary-color);
+            font-size: 1.8rem;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        /* Menu Styles */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .menu-item {
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #fff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        .menu-content {
+            padding: 1.5rem;
+        }
+        
+        .menu-title {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .menu-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .menu-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .menu-ingredients {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .ingredient-tag {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* Contact Styles */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem;
+            background-color: var(--light-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-method:hover {
+            background-color: #eed9b7;
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: var(--primary-color);
+            width: 50px;
+            text-align: center;
+        }
+        
+        .contact-text h3 {
+            margin-bottom: 0.3rem;
+            color: var(--dark-color);
+        }
+        
+        .contact-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .contact-link:hover {
+            text-decoration: underline;
+            color: var(--accent-color);
+        }
+        
+        .map-container {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid var(--secondary-color);
+        }
+        
+        .map-placeholder {
+            height: 300px;
+            background-color: #eee;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 2.5rem 0 1.5rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 1rem;
+                margin: 0.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-method {
+                padding: 1rem;
+            }
+        }
+        
+        /* Traditional Elements */
+        .traditional-border {
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            position: relative;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .traditional-border:before {
+            content: "❖";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--white);
+            color: var(--primary-color);
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .batik-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238b4513' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="logo-text">
+                <h1>Bakso Legenda Manggarai</h1>
+                <p>Rasa yang Melegenda sejak 2010</p>
+            </div>
+        </div>
+        <p class="tagline">Nikmati kehangatan bakso dengan cita rasa <span class="highlight">tradisional autentik</span> di jantung Manggarai</p>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="nav-link active">Beranda</a>
+            <a href="#menu" class="nav-link">Menu Bakso</a>
+            <a href="#about" class="nav-link">Tentang Kami</a>
+            <a href="#contact" class="nav-link">Pesan Sekarang</a>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home">
+            <h2>Selamat Datang di Bakso Legenda Manggarai</h2>
+            <div class="traditional-border batik-pattern">
+                <p>Sejak 2010, Bakso Legenda Manggarai telah menghadirkan kenikmatan bakso dengan resep turun-temurun yang menjaga cita rasa autentik Indonesia. Setiap mangkuk sajian kami diracik dengan bahan-bahan pilihan dan dimasak dengan penuh dedikasi.</p>
+                <p>Terletak strategis di dekat Stasiun Manggarai, kami menjadi tempat favorit bagi warga sekitar, pelajar, dan pekerja untuk menikmati hidangan hangat yang mengenyangkan dan menggugah selera.</p>
+            </div>
+        </section>
+        
+        <!-- Menu Section -->
+        <section id="menu">
+            <h2>Menu Andalan Kami</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Semua menu menggunakan daging sapi pilihan dan bumbu racikan khusus</p>
+            
+            <div class="menu-grid">
+                <!-- Menu Item 1 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bakso Biasa" class="menu-img">
+                    <div class="menu-content">
+                        <h3 class="menu-title">Bakso Biasa</h3>
+                        <div class="menu-price">Rp 15.000</div>
+                        <p class="menu-desc">5 butir bakso sapi ukuran sedang dengan kuah kaldu sapi yang gurih, disajikan dengan mie kuning, tahu, dan taburan seledri.</p>
+                        <div class="menu-ingredients">
+                            <span class="ingredient-tag">Daging Sapi</span>
+                            <span class="ingredient-tag">Mie Kuning</span>
+                            <span class="ingredient-tag">Tahu</span>
+                            <span class="ingredient-tag">Kuah Kaldu</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1559314809-2b99056a8c4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bakso Spesial" class="menu-img">
+                    <div class="menu-content">
+                        <h3 class="menu-title">Bakso Spesial</h3>
+                        <div class="menu-price">Rp 18.000</div>
+                        <p class="menu-desc">7 butir bakso sapi dengan komposisi daging lebih banyak, dilengkapi pangsit goreng, tahu, dan sayuran segar.</p>
+                        <div class="menu-ingredients">
+                            <span class="ingredient-tag">Daging Sapi Premium</span>
+                            <span class="ingredient-tag">Pangsit Goreng</span>
+                            <span class="ingredient-tag">Sayuran</span>
+                            <span class="ingredient-tag">Kuah Kaldu Spesial</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bakso Mercon" class="menu-img">
+                    <div class="menu-content">
+                        <h3 class="menu-title">Bakso Mercon</h3>
+                        <div class="menu-price">Rp 20.000</div>
+                        <p class="menu-desc">6 butir bakso sapi isi cabai rawit yang meledak di mulut, disajikan dengan kuah pedas level bisa dipilih.</p>
+                        <div class="menu-ingredients">
+                            <span class="ingredient-tag">Bakso Isi Cabai</span>
+                            <span class="ingredient-tag">Kuah Pedas</span>
+                            <span class="ingredient-tag">Tahu Bakso</span>
+                            <span class="ingredient-tag">Level Pedas</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 4 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1559314809-2b99056a8c4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bakso Beranak" class="menu-img">
+                    <div class="menu-content">
+                        <h3 class="menu-title">Bakso Beranak</h3>
+                        <div class="menu-price">Rp 20.000</div>
+                        <p class="menu-desc">1 butir bakso jumbo berisi telur puyuh dikelilingi 4 bakso kecil, disajikan dengan tahu isi dan pangsit.</p>
+                        <div class="menu-ingredients">
+                            <span class="ingredient-tag">Bakso Jumbo</span>
+                            <span class="ingredient-tag">Telur Puyuh</span>
+                            <span class="ingredient-tag">Tahu Isi</span>
+                            <span class="ingredient-tag">Pangsit</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 5 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bakso Ayam" class="menu-img">
+                    <div class="menu-content">
+                        <h3 class="menu-title">Bakso Ayam</h3>
+                        <div class="menu-price">Rp 16.000</div>
+                        <p class="menu-desc">6 butir bakso ayam kenyal dengan kuah kaldu ayam yang ringan namun tetap gurih, cocok untuk yang tidak terlalu suka daging sapi.</p>
+                        <div class="menu-ingredients">
+                            <span class="ingredient-tag">Daging Ayam</span>
+                            <span class="ingredient-tag">Bihun</span>
+                            <span class="ingredient-tag">Kuah Ayam</span>
+                            <span class="ingredient-tag">Tahu Putih</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 6 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1600804340584-c6db0d6d8e4f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Paket Komplit" class="menu-img">
+                    <div class="menu-content">
+                        <h3 class="menu-title">Paket Bakso Komplit</h3>
+                        <div class="menu-price">Rp 20.000</div>
+                        <p class="menu-desc">Perpaduan sempurna 5 bakso sapi, 2 bakso keju, dan 2 bakso urat dengan dual kuah (bening & merah pedas) plus minuman gratis.</p>
+                        <div class="menu-ingredients">
+                            <span class="ingredient-tag">Bakso Campur</span>
+                            <span class="ingredient-tag">Dual Kuah</span>
+                            <span class="ingredient-tag">Minuman Gratis</span>
+                            <span class="ingredient-tag">Komplit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about">
+            <h2>Mengapa Memilih Bakso Legenda?</h2>
+            <div class="traditional-border">
+                <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Kelebihan Kami</h3>
+                        <ul style="padding-left: 1.5rem;">
+                            <li style="margin-bottom: 0.8rem;">Resep turun-temurun dengan cita rasa autentik</li>
+                            <li style="margin-bottom: 0.8rem;">Bahan-bahan segar dipilih setiap hari</li>
+                            <li style="margin-bottom: 0.8rem;">Proses pembuatan bakso tanpa pengawet</li>
+                            <li style="margin-bottom: 0.8rem;">Pelayanan ramah dan cepat</li>
+                            <li style="margin-bottom: 0.8rem;">Harga terjangkau untuk kualitas premium</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; text-align: center;">
+                        <div style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <p><strong>Bakso Terfavorit Manggarai 2023</strong></p>
+                        <p style="font-size: 0.9rem; color: #666;">Berdasarkan polling warga Manggarai</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Pesan Sekarang</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Pesan bakso favorit Anda melalui kontak berikut, kami siap antar ke lokasi Anda di sekitar Manggarai</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; text-align: center;">Hubungi Kami</h3>
+                    
+                    <div class="contact-methods">
+                        <!-- WhatsApp -->
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>WhatsApp Order</h3>
+                                <a href="https://wa.me/6288905595024?text=Halo%20Bakso%20Legenda%2C%20saya%20mau%20pesan" class="contact-link" target="_blank">+62 812-3456-7890</a>
+                                <p>Pesan via WhatsApp untuk respon cepat</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Instagram -->
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>Instagram</h3>
+                                <a href="https://instagram.com/baksolegenda.manggarai" class="contact-link" target="_blank">@baksolegenda.manggarai</a>
+                                <p>Follow untuk update menu dan promo spesial</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>Telepon Langsung</h3>
+                                <a href="tel:+62213456789" class="contact-link">(021) 3456-789</a>
+                                <p>Jam operasional: 09.00 - 21.00 WIB</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Location -->
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>Lokasi Kami</h3>
+                                <p class="contact-link">Jl. Manggarai Utara I No. 15, Jakarta Selatan</p>
+                                <p>Dekat Stasiun Manggarai (5 menit jalan kaki)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Lokasi Bakso Legenda Manggarai</h3>
+                        <p>Jl. Manggarai Utara I No. 15, Jakarta Selatan</p>
+                        <p style="margin-top: 1rem; font-size: 0.9rem;"><strong>Jam Buka:</strong> Setiap Hari 09.00 - 21.00 WIB</p>
+                        <p style="font-size: 0.9rem;"><strong>Delivery:</strong> Area Manggarai, Bukit Duri, dan sekitarnya</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="margin-bottom: 1rem;">Bakso Legenda Manggarai</h3>
+            <p>Rasa yang Melegenda, Kenangan yang Terulang</p>
+            
+            <div class="social-links">
+                <a href="https://instagram.com/baksolegenda.manggarai" class="social-icon" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/6281234567890?text=Halo%20Bakso%20Legenda%2C%20saya%20mau%20pesan" class="social-icon" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://facebook.com" class="social-icon" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://tiktok.com" class="social-icon" target="_blank">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Bakso Legenda Manggarai. Hak Cipta Dilindungi.</p>
+                <p>Dibuat dengan ❤️ untuk pecinta bakso autentik Indonesia</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Simple order button functionality
+        document.querySelectorAll('.contact-link[href^="https://wa.me"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // You can add tracking or other functionality here
+                console.log('Redirecting to WhatsApp for order');
+            });
+        });
+    </script>
+</body>
+</html>
